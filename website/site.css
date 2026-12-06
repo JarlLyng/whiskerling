@@ -36,12 +36,6 @@ h1, h2, h3 { font-family: var(--ij-font-display); }
 .site-brand img { border-radius: 22%; }
 .site-lang { font-weight: 600; }
 
-/* Not on the App Store yet: a plain line where the badge will go, never a fake button. */
-.soon { display: inline-block; margin: 0; padding: 10px 18px; border-radius: 999px; font-weight: 700;
-  background: color-mix(in srgb, var(--ij-color-accent) 22%, var(--ij-color-bg-card));
-  color: var(--ij-color-text-primary); }
-.soon-facts { margin: 10px 0 0; color: var(--ij-color-text-secondary); font-size: 0.95rem; }
-
 /* A screen of the app, frameless, with the iPad's rounded corners. */
 .screen { display: block; width: 100%; height: auto; border-radius: 18px;
   box-shadow: 0 18px 50px -18px rgba(138, 90, 60, 0.45), 0 0 0 1px var(--ij-color-border-subtle); }
