@@ -1,23 +1,11 @@
-/* Whiskerling's site identity, on top of the design system's tokens and marketing kit.
-   Until iamjarl-design ships dist/identity/whiskerling.css, the identity is set here, on the
-   kit's own variable names, so moving it there later changes no markup. See IDENTITY.md.
-   Light only: a warm, sunny room, whatever the visitor's setting. */
+/* Whiskerling's site, on top of the design system's tokens, Whiskerling's identity sheet and the
+   marketing kit. The identity sheet (dist/identity/whiskerling.css) sets the colours and holds the
+   page light, a warm, sunny room, whatever the visitor's setting. Here: the two border colours,
+   the app's own rounded face and two hooks. See IDENTITY.md. */
 
 :root {
-  color-scheme: light;
-  --ij-color-bg-app: #FDF1E0;
-  --ij-color-bg-card: #FFF8EE;
-  --ij-color-surface-default: #FFF8EE;
-  --ij-color-text-primary: #4A3B35;
-  --ij-color-text-secondary: #6E584C;   /* 5.9:1 on the ground */
-  --ij-color-text-tertiary: #7A6457;    /* 5.0:1 on the ground */
   --ij-color-border-subtle: rgba(74, 59, 53, 0.12);
   --ij-color-border-default: rgba(74, 59, 53, 0.2);
-  --ij-color-accent: #E76B86;           /* the bow and the curtains: fills and lines only, 2.7:1 */
-  --ij-color-accent-rgb: 231, 107, 134;
-  --ij-color-on-accent: #000000;
-  --ij-color-accent-text: #A8325A;      /* links and small highlights, 5.8:1 */
-  --ij-color-accent-family: #A8325A;
   /* The app's own face: SF Rounded on Apple devices, the system face elsewhere. Nothing to load. */
   --ij-font-display: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ij-font-ui: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -62,9 +50,8 @@ h1, h2, h3 { font-family: var(--ij-font-display); }
 .faq p { margin: 10px 0 0; }
 
 /* The footer, until <ij-footer> knows Whiskerling. */
-.site-foot { padding-block: 40px 56px; color: var(--ij-color-text-tertiary); font-size: 0.95rem; }
-.site-foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
-.site-foot p { margin: 4px 0; }
+/* The portfolio's <ij-footer>: the site's own links, the cross-links and the copyright. */
+.site-foot { padding-block: 40px 56px; }
 
 /* The privacy and support pages: one readable column. */
 .doc { max-width: 720px; }

@@ -14,23 +14,32 @@ Six decisions about how whiskerling.iamjarl.com looks, made on purpose rather th
 ## How it is enforced
 
 - **The design system comes from one release, served from this site:**
-  `assets/iamjarl-design@v1.37.0/`, with SRI on every sheet. Only `tokens.css`, `kit/kit.css` and
-  Apple's black App Store badges in English and Danish (`badges/`) are used. The files are copied
-  from the tag, never edited, and checked against the tag: the sheets against its `dist/sri.json`,
-  the badges byte for byte. A bump is a new folder plus changed links, never a file changed in place.
-- **The identity lives in `site.css` for now,** on the kit's own variable names (`--ij-color-*`,
-  `--ij-font-display`). When `iamjarl-design` ships `dist/identity/whiskerling.css`, the sheet
-  replaces that block and the markup doesn't change. Adding Whiskerling to `apps.json` there is
-  also what lets the page use `<ij-footer>` with the portfolio's cross-links; until then the footer
-  is plain HTML.
-- **Light only.** There is no `prefers-color-scheme` rule; `color-scheme: light` holds the page in
-  the cream room whatever the visitor's setting. One `theme-color`, `#FDF1E0`.
-- **The App Store button:** the hero and the closing carry Apple's own badge, black because the page
-  is always light, in the markup of the design system's store fragment: the campaign link, an
-  `aria-label` that names the app, Umami's `store-click` event with the store, the placement and
-  the language (what both privacy pages describe), and the price and iPadOS line under it.
-  Whiskerling has no entry in the store registry yet, so the markup is written by hand; once it
-  has one, the fragment and the Smart App Banner come from the registry.
+  `assets/iamjarl-design@v1.40.0/`, taken with `scripts/iamjarl-vendor.mjs`, the design system's
+  own `dist/vendor.mjs`: `node scripts/iamjarl-vendor.mjs vX.Y.Z --root website`. It copies only
+  what the pages load (`tokens.css`, `identity/whiskerling.css`, `kit/kit.css`,
+  `components/ij-footer.js`, Apple's black App Store badges in English and Danish, and the
+  licence), checks every sheet and script against the tag's `dist/sri.json` and gives it its
+  integrity, pastes the store buttons, the Smart App Banner and the English cross-links again from
+  the same tag, and removes the old copy. Nothing in the copy is edited by hand; `--check` writes
+  nothing and fails if anything would change.
+- **The identity sheet,** `dist/identity/whiskerling.css`, sets the colours on the kit's own
+  variable names. `site.css` keeps what the sheet doesn't set: the app's rounded face
+  (`--ij-font-display` and `--ij-font-ui`, `ui-rounded`, which the design system doesn't ship as a
+  file), the two hooks `--ij-display-weight` and `--ij-wordmark-em`, and the two border colours.
+- **The footer is the portfolio's `<ij-footer app="whiskerling">`:** the site's own links, the
+  cross-links to other IAMJARL apps and the copyright, all in the served HTML so crawlers read them
+  without JavaScript. The script, `dist/components/ij-footer.js`, is served from the copy and loads
+  nothing from elsewhere; both privacy pages say so. On the Danish pages the cross-links are
+  pasted by hand from `dist/footers/whiskerling.da.html`, because the vendor script pastes only
+  the English file, so check them by hand after a bump.
+- **Light only.** The site has no `prefers-color-scheme` rule of its own; the identity sheet sets
+  `color-scheme: light` and holds the page in the cream room whatever the visitor's setting. One
+  `theme-color`, `#FDF1E0`.
+- **The App Store button comes from the store registry:** the hero and the closing carry the black
+  fragments (`whiskerling.<lang>.black.html` and `.footer.black.html`), black because the page is
+  always light. They hold Apple's own badge, the campaign link, Umami's `store-click` event with the
+  store, the placement and the language (what both privacy pages describe), and the price and
+  iPadOS line. Every page has the registry's Smart App Banner in its head.
 - **Nothing third-party but Umami:** the one script from elsewhere is IAMJARL's own cookieless Umami
   instance (#45). No cookies, no fonts from elsewhere. The privacy pages describe exactly what the
   site loads, so changing that means changing both pages in the same commit.

@@ -9,13 +9,18 @@
 <link rel="alternate" hreflang="en" href="https://whiskerling.iamjarl.com/support/" />
 <link rel="alternate" hreflang="da" href="https://whiskerling.iamjarl.com/da/support/" />
 <meta name="theme-color" content="#FDF1E0" />
+<meta name="apple-itunes-app" content="app-id=6835849162">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="/assets/iamjarl-design@v1.37.0/dist/css/tokens.css"
-  integrity="sha384-f96934QRS+GUYh7693ni5ppFOaByZymwrOtv1nv3lvsX11XtOrx4AcBVNENubcuf" />
-<link rel="stylesheet" href="/assets/iamjarl-design@v1.37.0/dist/kit/kit.css"
-  integrity="sha384-kKpBGa2j26DuTnF2tP2/Hg3hDyyJRT0C1wXKDkhguMevz+zB2bCctIykSyl0XvJk" />
+<link rel="stylesheet" href="/assets/iamjarl-design@v1.40.0/dist/css/tokens.css"
+  integrity="sha384-/T+9MIDdrJ+IP9NXX44CAiK50CuGkpvcuUKs4byK4E5DP3VHSDJ5HsiwvGRv/F5R" />
+<link rel="stylesheet" href="/assets/iamjarl-design@v1.40.0/dist/identity/whiskerling.css"
+  integrity="sha384-5pgwqD7s6cIGXxHnOqkK6FRRxXvObyGJPgrUVElEt+myvHc5sodIB6FwaO/nzee1" />
+<link rel="stylesheet" href="/assets/iamjarl-design@v1.40.0/dist/kit/kit.css"
+  integrity="sha384-Guf+1aqudoxv/QYqlAVBiYI8Zk+tXx2YOBgncjqIQ/phjDz0R/nmMnj69G2AtiQ1" />
 <link rel="stylesheet" href="/site.css" />
+<script type="module" src="/assets/iamjarl-design@v1.40.0/dist/components/ij-footer.js"
+  integrity="sha384-lUegWLSO8kgj8LW+NB3JZv65ekwz2tJl4khcWl3TR2aeHHgCQSPDhQLoMT5ItmRq"></script>
 <script defer src="https://umami-iamjarl.vercel.app/script.js" data-website-id="28f12820-ad81-4119-a858-ae71b57406c9"></script>
 </head>
 <body class="ij-page">
@@ -57,16 +62,24 @@
   </div>
 </main>
 
-<footer class="site-foot">
+<div class="site-foot">
   <div class="ij-container">
-    <nav aria-label="Footer">
-      <a href="/">Whiskerling</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="https://github.com/JarlLyng/whiskerling">Source code</a>
-      <a href="/da/support/" hreflang="da" lang="da">Dansk</a>
-    </nav>
-    <p>&copy; 2026 IAMJARL. An <a href="https://iamjarl.com">IAMJARL</a> app.</p>
+    <ij-footer app="whiskerling" links-label="Whiskerling">
+      <a slot="links" href="/">Whiskerling</a>
+      <a slot="links" href="/privacy/">Privacy</a>
+      <a slot="links" href="https://github.com/JarlLyng/whiskerling">Source code</a>
+      <a slot="links" href="/da/support/" hreflang="da" lang="da">Dansk</a>
+      <!-- IAMJARL cross-links for Whiskerling: generated, do not edit -->
+      <!-- design system v1.40.0, registry updated 2026-12-10 -->
+      <!-- Paste inside <ij-footer app="whiskerling">. Rebuild to refresh. -->
+      <a slot="cross-links" href="https://botlens.iamjarl.com">BotLens</a>
+      <a slot="cross-links" href="https://anvilworkout.iamjarl.com">Anvil Workout</a>
+      <a slot="cross-links" href="https://wodrounds.iamjarl.com">WODrounds</a>
+      <a slot="cross-links" href="https://madebyhuman.iamjarl.com">Made by Human</a>
+      <a slot="cross-links" href="https://iamjarl.com">All projects</a>
+      <p slot="fineprint">&copy; 2026 IAMJARL. An <a href="https://iamjarl.com">IAMJARL</a> app.</p>
+    </ij-footer>
   </div>
-</footer>
+</div>
 </body>
 </html>

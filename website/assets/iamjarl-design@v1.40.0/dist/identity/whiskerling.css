@@ -1,0 +1,106 @@
+/* IAMJARL identity for Whiskerling: generated, do not edit */
+/* design system v1.40.0. Light only: this sheet holds the site in that mode whatever the visitor's setting. */
+
+:root {
+  color-scheme: light;
+  --ij-color-bg-app: #FDF1E0;
+  --ij-color-bg-card: #FFF8EE;
+  --ij-color-surface-default: #FFF8EE;
+  --ij-color-text-primary: #4A3B35;
+  --ij-color-text-secondary: #6E584C;
+  --ij-color-text-tertiary: #7A6457;
+  --ij-color-accent: #E76B86;
+  --ij-color-accent-rgb: 231, 107, 134;
+  --ij-color-on-accent: #000000;
+  --ij-color-accent-text: #A8325A;
+  --ij-color-accent-family: #A8325A;
+  --ij-color-accent-family-rgb: 168, 50, 90;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ij-color-primary-rgb: 164, 53, 210; /* deprecated, use color-mix() */
+    --ij-gradient-primary: linear-gradient(135deg, #A435D2, #E0529C); /* decorative only, no text colour clears AA */
+    --ij-gradient-brand: linear-gradient(135deg, #D0FF00, #A435D2); /* decorative only, no text colour clears AA */
+    --ij-color-primary: #A435D2;
+    --ij-color-on-primary: #FFFFFF;
+    --ij-color-primary-hover: #8E2BB8;
+    --ij-color-primary-pressed: #7A2499;
+    --ij-color-primary-subtle: rgba(164, 53, 210, 0.12);
+    --ij-color-text-primary: #000000;
+    --ij-color-text-secondary: rgba(0, 0, 0, 0.70);
+    --ij-color-text-tertiary: rgba(0, 0, 0, 0.55);
+    --ij-color-text-disabled: rgba(0, 0, 0, 0.35);
+    --ij-color-text-inverse: #FFFFFF;
+    --ij-color-bg-app: #FFFFFF;
+    --ij-color-bg-muted: rgba(0, 0, 0, 0.04);
+    --ij-color-bg-card: rgba(0, 0, 0, 0.04);
+    --ij-color-bg-disabled: rgba(0, 0, 0, 0.06);
+    --ij-color-surface-default: #FFFFFF;
+    --ij-color-surface-raised: rgba(0, 0, 0, 0.02);
+    --ij-color-border-subtle: rgba(0, 0, 0, 0.10);
+    --ij-color-border-default: rgba(0, 0, 0, 0.16);
+    --ij-color-state-success: #2E7D32;
+    --ij-color-state-warning: #C2410C;
+    --ij-color-state-error: #D70015;
+    --ij-color-category-blue: #AFCBFF;
+    --ij-color-category-teal: #7FDFCF;
+    --ij-color-category-amber: #EAC582;
+    --ij-color-category-rose: #FFB2BF;
+    --ij-color-bg-app: #FDF1E0;
+    --ij-color-bg-card: #FFF8EE;
+    --ij-color-surface-default: #FFF8EE;
+    --ij-color-text-primary: #4A3B35;
+    --ij-color-text-secondary: #6E584C;
+    --ij-color-text-tertiary: #7A6457;
+    --ij-color-accent: #E76B86;
+    --ij-color-accent-rgb: 231, 107, 134;
+    --ij-color-on-accent: #000000;
+    --ij-color-accent-text: #A8325A;
+    --ij-color-accent-family: #A8325A;
+    --ij-color-accent-family-rgb: 168, 50, 90;
+  }
+}
+
+.dark {
+  --ij-color-primary-rgb: 164, 53, 210; /* deprecated, use color-mix() */
+  --ij-gradient-primary: linear-gradient(135deg, #A435D2, #E0529C); /* decorative only, no text colour clears AA */
+  --ij-gradient-brand: linear-gradient(135deg, #D0FF00, #A435D2); /* decorative only, no text colour clears AA */
+  --ij-color-primary: #A435D2;
+  --ij-color-on-primary: #FFFFFF;
+  --ij-color-primary-hover: #8E2BB8;
+  --ij-color-primary-pressed: #7A2499;
+  --ij-color-primary-subtle: rgba(164, 53, 210, 0.12);
+  --ij-color-text-primary: #000000;
+  --ij-color-text-secondary: rgba(0, 0, 0, 0.70);
+  --ij-color-text-tertiary: rgba(0, 0, 0, 0.55);
+  --ij-color-text-disabled: rgba(0, 0, 0, 0.35);
+  --ij-color-text-inverse: #FFFFFF;
+  --ij-color-bg-app: #FFFFFF;
+  --ij-color-bg-muted: rgba(0, 0, 0, 0.04);
+  --ij-color-bg-card: rgba(0, 0, 0, 0.04);
+  --ij-color-bg-disabled: rgba(0, 0, 0, 0.06);
+  --ij-color-surface-default: #FFFFFF;
+  --ij-color-surface-raised: rgba(0, 0, 0, 0.02);
+  --ij-color-border-subtle: rgba(0, 0, 0, 0.10);
+  --ij-color-border-default: rgba(0, 0, 0, 0.16);
+  --ij-color-state-success: #2E7D32;
+  --ij-color-state-warning: #C2410C;
+  --ij-color-state-error: #D70015;
+  --ij-color-category-blue: #AFCBFF;
+  --ij-color-category-teal: #7FDFCF;
+  --ij-color-category-amber: #EAC582;
+  --ij-color-category-rose: #FFB2BF;
+  --ij-color-bg-app: #FDF1E0;
+  --ij-color-bg-card: #FFF8EE;
+  --ij-color-surface-default: #FFF8EE;
+  --ij-color-text-primary: #4A3B35;
+  --ij-color-text-secondary: #6E584C;
+  --ij-color-text-tertiary: #7A6457;
+  --ij-color-accent: #E76B86;
+  --ij-color-accent-rgb: 231, 107, 134;
+  --ij-color-on-accent: #000000;
+  --ij-color-accent-text: #A8325A;
+  --ij-color-accent-family: #A8325A;
+  --ij-color-accent-family-rgb: 168, 50, 90;
+}
