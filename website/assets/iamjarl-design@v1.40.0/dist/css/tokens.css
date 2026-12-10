@@ -1,4 +1,4 @@
-/* IAMJARL Design Tokens v1.37.0: generated, do not edit */
+/* IAMJARL Design Tokens v1.40.0: generated, do not edit */
 
 :root {
   /* Spacing */
@@ -156,6 +156,10 @@
   --ij-color-state-success: #2E7D32;
   --ij-color-state-warning: #C2410C;
   --ij-color-state-error: #D70015;
+  --ij-color-category-blue: #AFCBFF;
+  --ij-color-category-teal: #7FDFCF;
+  --ij-color-category-amber: #EAC582;
+  --ij-color-category-rose: #FFB2BF;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -184,6 +188,10 @@
     --ij-color-state-success: #4CAF50;
     --ij-color-state-warning: #FF6B35;
     --ij-color-state-error: #FF453A;
+    --ij-color-category-blue: #335189;
+    --ij-color-category-teal: #036056;
+    --ij-color-category-amber: #6B4D01;
+    --ij-color-category-rose: #7F3848;
   }
 }
 
@@ -213,6 +221,10 @@
   --ij-color-state-success: #2E7D32;
   --ij-color-state-warning: #C2410C;
   --ij-color-state-error: #D70015;
+  --ij-color-category-blue: #AFCBFF;
+  --ij-color-category-teal: #7FDFCF;
+  --ij-color-category-amber: #EAC582;
+  --ij-color-category-rose: #FFB2BF;
 }
 
 .dark {
@@ -240,4 +252,8 @@
   --ij-color-state-success: #4CAF50;
   --ij-color-state-warning: #FF6B35;
   --ij-color-state-error: #FF453A;
+  --ij-color-category-blue: #335189;
+  --ij-color-category-teal: #036056;
+  --ij-color-category-amber: #6B4D01;
+  --ij-color-category-rose: #7F3848;
 }
