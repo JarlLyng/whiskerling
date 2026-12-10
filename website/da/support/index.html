@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="/assets/iamjarl-design@v1.40.0/dist/kit/kit.css"
   integrity="sha384-Guf+1aqudoxv/QYqlAVBiYI8Zk+tXx2YOBgncjqIQ/phjDz0R/nmMnj69G2AtiQ1" />
 <link rel="stylesheet" href="/site.css" />
+<script type="module" src="/assets/iamjarl-design@v1.40.0/dist/components/ij-footer.js"
+  integrity="sha384-lUegWLSO8kgj8LW+NB3JZv65ekwz2tJl4khcWl3TR2aeHHgCQSPDhQLoMT5ItmRq"></script>
 <script defer src="https://umami-iamjarl.vercel.app/script.js" data-website-id="28f12820-ad81-4119-a858-ae71b57406c9"></script>
 </head>
 <body class="ij-page">
@@ -60,16 +62,23 @@
   </div>
 </main>
 
-<footer class="site-foot">
+<div class="site-foot">
   <div class="ij-container">
-    <nav aria-label="Sidefod">
-      <a href="/da/">Whiskerling</a>
-      <a href="/da/privacy/">Privatliv</a>
-      <a href="https://github.com/JarlLyng/whiskerling">Kildekode</a>
-      <a href="/support/" hreflang="en" lang="en">English</a>
-    </nav>
-    <p>&copy; 2026 IAMJARL. En app fra <a href="https://iamjarl.com">IAMJARL</a>.</p>
+    <ij-footer app="whiskerling" links-label="Whiskerling">
+      <a slot="links" href="/da/">Whiskerling</a>
+      <a slot="links" href="/da/privacy/">Privatliv</a>
+      <a slot="links" href="https://github.com/JarlLyng/whiskerling">Kildekode</a>
+      <a slot="links" href="/support/" hreflang="en" lang="en">English</a>
+      <!-- Cross-links from iamjarl-design v1.40.0, dist/footers/whiskerling.da.html, pasted by hand:
+           the vendor script pastes only the English file. -->
+      <a slot="cross-links" href="https://botlens.iamjarl.com">BotLens</a>
+      <a slot="cross-links" href="https://anvilworkout.iamjarl.com">Anvil Workout</a>
+      <a slot="cross-links" href="https://wodrounds.iamjarl.com">WODrounds</a>
+      <a slot="cross-links" href="https://madebyhuman.iamjarl.com">Made by Human</a>
+      <a slot="cross-links" href="https://iamjarl.com">Alle projekter</a>
+      <p slot="fineprint">&copy; 2026 IAMJARL. En app fra <a href="https://iamjarl.com">IAMJARL</a>.</p>
+    </ij-footer>
   </div>
-</footer>
+</div>
 </body>
 </html>

@@ -16,17 +16,22 @@ Six decisions about how whiskerling.iamjarl.com looks, made on purpose rather th
 - **The design system comes from one release, served from this site:**
   `assets/iamjarl-design@v1.40.0/`, taken with `scripts/iamjarl-vendor.mjs`, the design system's
   own `dist/vendor.mjs`: `node scripts/iamjarl-vendor.mjs vX.Y.Z --root website`. It copies only
-  what the pages load (`tokens.css`, `identity/whiskerling.css`, `kit/kit.css`, Apple's black App
-  Store badges in English and Danish, and the licence), checks every sheet against the tag's
-  `dist/sri.json` and gives it its integrity, pastes the store buttons and the Smart App Banner
-  again from the same tag, and removes the old copy. Nothing in the copy is edited by hand;
-  `--check` writes nothing and fails if anything would change.
+  what the pages load (`tokens.css`, `identity/whiskerling.css`, `kit/kit.css`,
+  `components/ij-footer.js`, Apple's black App Store badges in English and Danish, and the
+  licence), checks every sheet and script against the tag's `dist/sri.json` and gives it its
+  integrity, pastes the store buttons, the Smart App Banner and the English cross-links again from
+  the same tag, and removes the old copy. Nothing in the copy is edited by hand; `--check` writes
+  nothing and fails if anything would change.
 - **The identity sheet,** `dist/identity/whiskerling.css`, sets the colours on the kit's own
   variable names. `site.css` keeps what the sheet doesn't set: the app's rounded face
   (`--ij-font-display` and `--ij-font-ui`, `ui-rounded`, which the design system doesn't ship as a
   file), the two hooks `--ij-display-weight` and `--ij-wordmark-em`, and the two border colours.
-  The footer is plain HTML; the portfolio's `<ij-footer app="whiskerling">` with its cross-links
-  is there to take if the site wants them.
+- **The footer is the portfolio's `<ij-footer app="whiskerling">`:** the site's own links, the
+  cross-links to other IAMJARL apps and the copyright, all in the served HTML so crawlers read them
+  without JavaScript. The script, `dist/components/ij-footer.js`, is served from the copy and loads
+  nothing from elsewhere; both privacy pages say so. On the Danish pages the cross-links are
+  pasted by hand from `dist/footers/whiskerling.da.html`, because the vendor script pastes only
+  the English file, so check them by hand after a bump.
 - **Light only.** The site has no `prefers-color-scheme` rule of its own; the identity sheet sets
   `color-scheme: light` and holds the page in the cream room whatever the visitor's setting. One
   `theme-color`, `#FDF1E0`.

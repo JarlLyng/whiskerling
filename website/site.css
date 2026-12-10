@@ -50,9 +50,8 @@ h1, h2, h3 { font-family: var(--ij-font-display); }
 .faq p { margin: 10px 0 0; }
 
 /* The footer, until <ij-footer> knows Whiskerling. */
-.site-foot { padding-block: 40px 56px; color: var(--ij-color-text-tertiary); font-size: 0.95rem; }
-.site-foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
-.site-foot p { margin: 4px 0; }
+/* The portfolio's <ij-footer>: the site's own links, the cross-links and the copyright. */
+.site-foot { padding-block: 40px 56px; }
 
 /* The privacy and support pages: one readable column. */
 .doc { max-width: 720px; }
