@@ -90,7 +90,7 @@ All notable changes to Whiskerling are listed here. The format follows
   window resized during Catch the fish or the feather keeps the game going where things now are
   ([#15](https://github.com/JarlLyng/whiskerling/issues/15)).
 
-## [1.0.0] - not released yet (build 4)
+## [1.0.0] - 2026-12-10 (build 4)
 
 ### Added
 - The first iPad version of the game, rebuilt in SwiftUI from the web version (Min Mis):

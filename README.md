@@ -5,7 +5,12 @@
 Pet care game for kids, no ads
 
 <p>
-  Coming to the App Store · Free, with one optional purchase · iPadOS 17 or later · <a href="https://whiskerling.iamjarl.com">whiskerling.iamjarl.com</a>
+  <a href="https://apps.apple.com/app/id6835849162?pt=128512007&amp;ct=github&amp;mt=8"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JarlLyng/iamjarl-design/v1.37.0/badges/app-store-white-en-us.svg">
+    <img src="https://raw.githubusercontent.com/JarlLyng/iamjarl-design/v1.37.0/badges/app-store-black-en-us.svg" alt="Download Whiskerling on the App Store" width="120" height="40">
+  </picture></a>
+  <br>
+  Free, with one optional purchase · iPadOS 17 or later · <a href="https://whiskerling.iamjarl.com">whiskerling.iamjarl.com</a>
 </p>
 
 <p>
