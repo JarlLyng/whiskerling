@@ -13,7 +13,7 @@ stays on the device: no accounts, no network features, no ads, no tracking.
 - **Website:** [whiskerling.iamjarl.com](https://whiskerling.iamjarl.com), built from `website/`.
 - **License:** [MIT](LICENSE), open source.
 - **Price:** free download, with one non-consumable in-app purchase, **Whiskerling Pro** (`com.iamjarl.whiskerling.pro`). No subscription, no ads.
-- **Status:** not on the App Store yet; 1.0 is the first version (app ID 6835849162).
+- **Status:** on the App Store since 1.0, released 2026-12-10 (app ID 6835849162).
 - **Sister apps:** Walkful uses the same free + one-time Pro model.
 
 ## Boundaries: work only in this repo
