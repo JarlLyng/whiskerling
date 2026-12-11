@@ -7,7 +7,7 @@
   },
   "text": "#4A3B35",
   "accent": "#C2416A",
-  "out_dir": "1.0",
+  "out_dir": "1.1",
   "shots": [
     {
       "raw": "raw/en-room.png",
@@ -26,25 +26,57 @@
       "bleed": false
     },
     {
-      "raw": "raw/en-fish.png",
+      "raw": "raw/en-bake.png",
       "slot": "ipad-13",
       "out": "en/ipad-13-3.png",
+      "caption": "Bake fish cookies\n*in the kitchen*",
+      "caption_pos": "top",
+      "bleed": true
+    },
+    {
+      "raw": "raw/en-fish.png",
+      "slot": "ipad-13",
+      "out": "en/ipad-13-4.png",
       "caption": "In the garden,\nit *catches fish*",
+      "caption_pos": "bottom",
+      "bleed": false
+    },
+    {
+      "raw": "raw/en-hide.png",
+      "slot": "ipad-13",
+      "out": "en/ipad-13-5.png",
+      "caption": "Hide and seek,\nand *nobody loses*",
       "caption_pos": "top",
       "bleed": true
     },
     {
       "raw": "raw/en-wardrobe.png",
       "slot": "ipad-13",
-      "out": "en/ipad-13-4.png",
+      "out": "en/ipad-13-6.png",
       "caption": "Earn hearts,\n*dress it up*",
+      "caption_pos": "bottom",
+      "bleed": false
+    },
+    {
+      "raw": "raw/en-decor.png",
+      "slot": "ipad-13",
+      "out": "en/ipad-13-7.png",
+      "caption": "Decorate\n*the room*",
+      "caption_pos": "top",
+      "bleed": true
+    },
+    {
+      "raw": "raw/en-two.png",
+      "slot": "ipad-13",
+      "out": "en/ipad-13-8.png",
+      "caption": "When it's grown,\na kitten *moves in*",
       "caption_pos": "bottom",
       "bleed": false
     },
     {
       "raw": "raw/en-night.png",
       "slot": "ipad-13",
-      "out": "en/ipad-13-5.png",
+      "out": "en/ipad-13-9.png",
       "caption": "It sleeps at night,\nand it *never dies*",
       "caption_pos": "top",
       "bleed": true
@@ -66,25 +98,57 @@
       "bleed": false
     },
     {
-      "raw": "raw/da-fish.png",
+      "raw": "raw/da-bake.png",
       "slot": "ipad-13",
       "out": "da/ipad-13-3.png",
+      "caption": "Bag småkager\n*i køkkenet*",
+      "caption_pos": "top",
+      "bleed": true
+    },
+    {
+      "raw": "raw/da-fish.png",
+      "slot": "ipad-13",
+      "out": "da/ipad-13-4.png",
       "caption": "Ude i haven\n*fanger den fisk*",
+      "caption_pos": "bottom",
+      "bleed": false
+    },
+    {
+      "raw": "raw/da-hide.png",
+      "slot": "ipad-13",
+      "out": "da/ipad-13-5.png",
+      "caption": "Gemmeleg,\nog *ingen taber*",
       "caption_pos": "top",
       "bleed": true
     },
     {
       "raw": "raw/da-wardrobe.png",
       "slot": "ipad-13",
-      "out": "da/ipad-13-4.png",
+      "out": "da/ipad-13-6.png",
       "caption": "Få hjerter,\n*og pynt den*",
+      "caption_pos": "bottom",
+      "bleed": false
+    },
+    {
+      "raw": "raw/da-decor.png",
+      "slot": "ipad-13",
+      "out": "da/ipad-13-7.png",
+      "caption": "Pynt\n*stuen*",
+      "caption_pos": "top",
+      "bleed": true
+    },
+    {
+      "raw": "raw/da-two.png",
+      "slot": "ipad-13",
+      "out": "da/ipad-13-8.png",
+      "caption": "Så flytter\n*en killing ind*",
       "caption_pos": "bottom",
       "bleed": false
     },
     {
       "raw": "raw/da-night.png",
       "slot": "ipad-13",
-      "out": "da/ipad-13-5.png",
+      "out": "da/ipad-13-9.png",
       "caption": "Den sover trygt,\nog den *dør aldrig*",
       "caption_pos": "top",
       "bleed": true

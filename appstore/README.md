@@ -1,21 +1,29 @@
 # App Store screenshots
 
-One folder per release (`1.0/`), locales in subfolders, one file per slot: `1.0/en/ipad-13-1.png`
+One folder per release (`1.1/`), locales in subfolders, one file per slot: `1.1/en/ipad-13-1.png`
 and so on. Superseded sets are deleted; git history keeps them. The app is iPad only, so the set
 is the 13-inch iPad slot (2064 × 2752), which App Store Connect scales for the smaller iPads.
 
-## The 1.0 set
+## The 1.1 set
 
 | # | Scene | English | Danish |
 |---|---|---|---|
 | 1 | `room` | Your own kitten / to *look after* | Din egen killing / at *passe på* |
 | 2 | `gate` | No ads, and / purchases are / *for grown-ups* | Ingen reklamer, / og køb er / *for voksne* |
-| 3 | `fish` | In the garden, / it *catches fish* | Ude i haven / *fanger den fisk* |
-| 4 | `wardrobe` | Earn hearts, / *dress it up* | Få hjerter, / *og pynt den* |
-| 5 | `night` | It sleeps at night, / and it *never dies* | Den sover trygt, / og den *dør aldrig* |
+| 3 | `bake` | Bake fish cookies / *in the kitchen* | Bag småkager / *i køkkenet* |
+| 4 | `fish` | In the garden, / it *catches fish* | Ude i haven / *fanger den fisk* |
+| 5 | `hide` | Hide and seek, / and *nobody loses* | Gemmeleg, / og *ingen taber* |
+| 6 | `wardrobe` | Earn hearts, / *dress it up* | Få hjerter, / *og pynt den* |
+| 7 | `decor` | Decorate / *the room* | Pynt / *stuen* |
+| 8 | `two` | When it's grown, / a kitten *moves in* | Så flytter / *en killing ind* |
+| 9 | `night` | It sleeps at night, / and it *never dies* | Den sover trygt, / og den *dør aldrig* |
 
 The first shot says what it is, the second answers the parent's first worry, then the rest follows
-the play. No prices on any shot, as Apple asks.
+the play and the cat growing up, so the first three that show in search are three different
+rooms. Shots 1, 2, 4, 6 and 9 are 1.0's with the same captions; 3, 5, 7 and 8 show what 1.1
+adds: the kitchen, hide and seek (the cat under the rug), the room with everything put up, and a
+second cat. No prices on any shot, as Apple asks. The set is captured in summer, so no snow, blossom
+or leaves date it.
 
 ## Making it again
 
@@ -26,8 +34,9 @@ the play. No prices on any shot, as Apple asks.
    ```bash
    appstore/capture.sh <simulator-udid>
    ```
-   It writes `raw/<lang>-<scene>.png` in English and Danish. Crop the status bar off (the top
-   64 px on an 11-inch iPad), since the simulator shows its own date.
+   Use a 13-inch iPad simulator, whose screen is the slot. It writes `raw/<lang>-<scene>.png` in
+   English and Danish, and crops the status bar off (the top 48 px), since the simulator shows its
+   own date. The crop uses Pillow from the hub's virtualenv (`HUB_PY` points elsewhere).
 2. **Compose** with the IAMJARL hub's poster tool, with the hub cloned next to this repo:
    ```bash
    python3 ../iamjarl-strategy/tools/appstore_screenshots.py batch appstore/manifest.json
