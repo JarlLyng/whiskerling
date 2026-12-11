@@ -7,87 +7,430 @@
   },
   "text": "#4A3B35",
   "accent": "#C2416A",
-  "out_dir": "1.0",
+  "align": "center",
+  "weight": "Heavy",
+  "glow": 0.16,
+  "out_dir": "1.1",
   "shots": [
     {
       "raw": "raw/en-room.png",
       "slot": "ipad-13",
       "out": "en/ipad-13-1.png",
-      "caption": "Your own kitten\nto *look after*",
-      "caption_pos": "top",
-      "bleed": true
+      "shot_scale": 0.7,
+      "caption": "Your own kitten\nto [look after]",
+      "subline": "Feed it, wash it, play with it and put it to bed.",
+      "stickers": [
+        {
+          "text": "No ads",
+          "x": 0.13,
+          "y": 0.46,
+          "angle": -8,
+          "style": "accent",
+          "scale": 0.8
+        },
+        {
+          "text": "Works offline",
+          "x": 0.87,
+          "y": 0.78,
+          "angle": 6,
+          "style": "white",
+          "scale": 0.8
+        }
+      ]
     },
     {
       "raw": "raw/en-gate.png",
       "slot": "ipad-13",
       "out": "en/ipad-13-2.png",
-      "caption": "No ads, and\npurchases are\n*for grown-ups*",
-      "caption_pos": "bottom",
-      "bleed": false
+      "shot_scale": 0.7,
+      "caption": "Purchases are\n[for grown-ups]",
+      "subline": "No ads. A times-table question guards Pro.",
+      "stickers": [
+        {
+          "text": "No subscription",
+          "x": 0.13,
+          "y": 0.56,
+          "angle": -7,
+          "style": "accent",
+          "scale": 0.8
+        },
+        {
+          "text": "No account",
+          "x": 0.87,
+          "y": 0.84,
+          "angle": 6,
+          "style": "white",
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "raw": "raw/en-bake.png",
+      "slot": "ipad-13",
+      "out": "en/ipad-13-3.png",
+      "shot_scale": 0.7,
+      "caption": "Bake cookies\n[in the kitchen]",
+      "subline": "Fish cookies, from fish and flour to the jar.",
+      "stickers": [
+        {
+          "text": "Pro",
+          "x": 0.87,
+          "y": 0.44,
+          "angle": 8,
+          "style": "accent",
+          "scale": 0.8
+        },
+        {
+          "text": "Every batch turns out",
+          "x": 0.2,
+          "y": 0.83,
+          "angle": -6,
+          "style": "white",
+          "scale": 0.8
+        }
+      ]
     },
     {
       "raw": "raw/en-fish.png",
       "slot": "ipad-13",
-      "out": "en/ipad-13-3.png",
-      "caption": "In the garden,\nit *catches fish*",
-      "caption_pos": "top",
-      "bleed": true
+      "out": "en/ipad-13-4.png",
+      "shot_scale": 0.7,
+      "caption": "In the garden,\nit [catches fish]",
+      "subline": "Tap the fish, and it leaps after them.",
+      "stickers": [
+        {
+          "text": "Pro",
+          "x": 0.13,
+          "y": 0.45,
+          "angle": -8,
+          "style": "accent",
+          "scale": 0.8
+        },
+        {
+          "text": "A pond and an apple tree",
+          "x": 0.78,
+          "y": 0.84,
+          "angle": 6,
+          "style": "white",
+          "scale": 0.75
+        }
+      ]
+    },
+    {
+      "raw": "raw/en-hide.png",
+      "slot": "ipad-13",
+      "out": "en/ipad-13-5.png",
+      "shot_scale": 0.7,
+      "caption": "Hide and seek.\n[Nobody loses.]",
+      "subline": "Look for a tail or two ears.",
+      "stickers": [
+        {
+          "text": "Pro",
+          "x": 0.87,
+          "y": 0.44,
+          "angle": 8,
+          "style": "accent",
+          "scale": 0.8
+        },
+        {
+          "text": "No timer",
+          "x": 0.13,
+          "y": 0.8,
+          "angle": -6,
+          "style": "white",
+          "scale": 0.8
+        }
+      ]
     },
     {
       "raw": "raw/en-wardrobe.png",
       "slot": "ipad-13",
-      "out": "en/ipad-13-4.png",
-      "caption": "Earn hearts,\n*dress it up*",
-      "caption_pos": "bottom",
-      "bleed": false
+      "out": "en/ipad-13-6.png",
+      "shot_scale": 0.7,
+      "caption": "Earn hearts,\n[dress it up]",
+      "subline": "Hearts are never spent.",
+      "stickers": [
+        {
+          "text": "Nine coats",
+          "x": 0.13,
+          "y": 0.5,
+          "angle": -7,
+          "style": "accent",
+          "scale": 0.8
+        },
+        {
+          "text": "Seven accessories",
+          "x": 0.8,
+          "y": 0.82,
+          "angle": 6,
+          "style": "white",
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "raw": "raw/en-decor.png",
+      "slot": "ipad-13",
+      "out": "en/ipad-13-7.png",
+      "shot_scale": 0.7,
+      "caption": "Decorate\n[the room]",
+      "subline": "Hearts unlock things for the room too.",
+      "stickers": [
+        {
+          "text": "Six things for the room",
+          "x": 0.76,
+          "y": 0.82,
+          "angle": 6,
+          "style": "white",
+          "scale": 0.75
+        }
+      ]
+    },
+    {
+      "raw": "raw/en-two.png",
+      "slot": "ipad-13",
+      "out": "en/ipad-13-8.png",
+      "shot_scale": 0.7,
+      "caption": "A kitten\n[moves in]",
+      "subline": "Once your cat is grown up.",
+      "stickers": [
+        {
+          "text": "Pro",
+          "x": 0.13,
+          "y": 0.46,
+          "angle": -8,
+          "style": "accent",
+          "scale": 0.8
+        }
+      ]
     },
     {
       "raw": "raw/en-night.png",
       "slot": "ipad-13",
-      "out": "en/ipad-13-5.png",
-      "caption": "It sleeps at night,\nand it *never dies*",
-      "caption_pos": "top",
-      "bleed": true
+      "out": "en/ipad-13-9.png",
+      "shot_scale": 0.7,
+      "caption": "A kitten that\n[never dies]",
+      "subline": "Forgotten, it's only sad until you come back.",
+      "stickers": [
+        {
+          "text": "It never runs away",
+          "x": 0.8,
+          "y": 0.8,
+          "angle": 6,
+          "style": "white",
+          "scale": 0.8
+        }
+      ]
     },
     {
       "raw": "raw/da-room.png",
       "slot": "ipad-13",
       "out": "da/ipad-13-1.png",
-      "caption": "Din egen killing\nat *passe på*",
-      "caption_pos": "top",
-      "bleed": true
+      "shot_scale": 0.7,
+      "caption": "Din egen killing\nat [passe på]",
+      "subline": "Mad, bad, leg og sengetid.",
+      "stickers": [
+        {
+          "text": "Ingen reklamer",
+          "x": 0.13,
+          "y": 0.46,
+          "angle": -8,
+          "style": "accent",
+          "scale": 0.8
+        },
+        {
+          "text": "Virker offline",
+          "x": 0.87,
+          "y": 0.78,
+          "angle": 6,
+          "style": "white",
+          "scale": 0.8
+        }
+      ]
     },
     {
       "raw": "raw/da-gate.png",
       "slot": "ipad-13",
       "out": "da/ipad-13-2.png",
-      "caption": "Ingen reklamer,\nog køb er\n*for voksne*",
-      "caption_pos": "bottom",
-      "bleed": false
+      "shot_scale": 0.7,
+      "caption": "Køb er\n[for voksne]",
+      "subline": "Ingen reklamer, og et gangestykke låser Pro.",
+      "stickers": [
+        {
+          "text": "Intet abonnement",
+          "x": 0.13,
+          "y": 0.56,
+          "angle": -7,
+          "style": "accent",
+          "scale": 0.8
+        },
+        {
+          "text": "Ingen konto",
+          "x": 0.87,
+          "y": 0.84,
+          "angle": 6,
+          "style": "white",
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "raw": "raw/da-bake.png",
+      "slot": "ipad-13",
+      "out": "da/ipad-13-3.png",
+      "shot_scale": 0.7,
+      "caption": "Bag småkager\n[i køkkenet]",
+      "subline": "Fisk og mel, ovnen, og så i krukken.",
+      "stickers": [
+        {
+          "text": "Pro",
+          "x": 0.87,
+          "y": 0.44,
+          "angle": 8,
+          "style": "accent",
+          "scale": 0.8
+        },
+        {
+          "text": "Kagerne lykkes hver gang",
+          "x": 0.22,
+          "y": 0.83,
+          "angle": -6,
+          "style": "white",
+          "scale": 0.75
+        }
+      ]
     },
     {
       "raw": "raw/da-fish.png",
       "slot": "ipad-13",
-      "out": "da/ipad-13-3.png",
-      "caption": "Ude i haven\n*fanger den fisk*",
-      "caption_pos": "top",
-      "bleed": true
+      "out": "da/ipad-13-4.png",
+      "shot_scale": 0.7,
+      "caption": "Ude i haven\n[fanger den fisk]",
+      "subline": "Tryk på fiskene, så springer den efter dem.",
+      "stickers": [
+        {
+          "text": "Pro",
+          "x": 0.13,
+          "y": 0.45,
+          "angle": -8,
+          "style": "accent",
+          "scale": 0.8
+        },
+        {
+          "text": "En dam og et æbletræ",
+          "x": 0.8,
+          "y": 0.84,
+          "angle": 6,
+          "style": "white",
+          "scale": 0.75
+        }
+      ]
+    },
+    {
+      "raw": "raw/da-hide.png",
+      "slot": "ipad-13",
+      "out": "da/ipad-13-5.png",
+      "shot_scale": 0.7,
+      "caption": "Gemmeleg.\n[Ingen taber.]",
+      "subline": "Kig efter en hale eller to ører.",
+      "stickers": [
+        {
+          "text": "Pro",
+          "x": 0.87,
+          "y": 0.44,
+          "angle": 8,
+          "style": "accent",
+          "scale": 0.8
+        },
+        {
+          "text": "Ingen tidsgrænse",
+          "x": 0.13,
+          "y": 0.8,
+          "angle": -6,
+          "style": "white",
+          "scale": 0.8
+        }
+      ]
     },
     {
       "raw": "raw/da-wardrobe.png",
       "slot": "ipad-13",
-      "out": "da/ipad-13-4.png",
-      "caption": "Få hjerter,\n*og pynt den*",
-      "caption_pos": "bottom",
-      "bleed": false
+      "out": "da/ipad-13-6.png",
+      "shot_scale": 0.7,
+      "caption": "Få hjerter,\n[og pynt den]",
+      "subline": "Hjerterne bliver aldrig brugt op.",
+      "stickers": [
+        {
+          "text": "Ni pelsfarver",
+          "x": 0.13,
+          "y": 0.5,
+          "angle": -7,
+          "style": "accent",
+          "scale": 0.8
+        },
+        {
+          "text": "Syv slags pynt",
+          "x": 0.84,
+          "y": 0.82,
+          "angle": 6,
+          "style": "white",
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "raw": "raw/da-decor.png",
+      "slot": "ipad-13",
+      "out": "da/ipad-13-7.png",
+      "shot_scale": 0.7,
+      "caption": "Pynt\n[stuen]",
+      "subline": "Hjerterne låser også ting til stuen op.",
+      "stickers": [
+        {
+          "text": "Seks ting til stuen",
+          "x": 0.8,
+          "y": 0.82,
+          "angle": 6,
+          "style": "white",
+          "scale": 0.75
+        }
+      ]
+    },
+    {
+      "raw": "raw/da-two.png",
+      "slot": "ipad-13",
+      "out": "da/ipad-13-8.png",
+      "shot_scale": 0.7,
+      "caption": "En killing\n[flytter ind]",
+      "subline": "Når din kat er voksen. Én skål mætter begge.",
+      "stickers": [
+        {
+          "text": "Pro",
+          "x": 0.13,
+          "y": 0.46,
+          "angle": -8,
+          "style": "accent",
+          "scale": 0.8
+        }
+      ]
     },
     {
       "raw": "raw/da-night.png",
       "slot": "ipad-13",
-      "out": "da/ipad-13-5.png",
-      "caption": "Den sover trygt,\nog den *dør aldrig*",
-      "caption_pos": "top",
-      "bleed": true
+      "out": "da/ipad-13-9.png",
+      "shot_scale": 0.7,
+      "caption": "En killing, der\n[aldrig dør]",
+      "subline": "En glemt kat er bare ked af det.",
+      "stickers": [
+        {
+          "text": "Løber aldrig væk",
+          "x": 0.82,
+          "y": 0.8,
+          "angle": 6,
+          "style": "white",
+          "scale": 0.8
+        }
+      ]
     }
   ]
 }
