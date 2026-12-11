@@ -8,22 +8,23 @@ is the 13-inch iPad slot (2064 × 2752), which App Store Connect scales for the 
 
 | # | Scene | English | Danish |
 |---|---|---|---|
-| 1 | `room` | Your own kitten / to *look after* | Din egen killing / at *passe på* |
-| 2 | `gate` | No ads, and / purchases are / *for grown-ups* | Ingen reklamer, / og køb er / *for voksne* |
-| 3 | `bake` | Bake fish cookies / *in the kitchen* | Bag småkager / *i køkkenet* |
-| 4 | `fish` | In the garden, / it *catches fish* | Ude i haven / *fanger den fisk* |
-| 5 | `hide` | Hide and seek, / and *nobody loses* | Gemmeleg, / og *ingen taber* |
-| 6 | `wardrobe` | Earn hearts, / *dress it up* | Få hjerter, / *og pynt den* |
-| 7 | `decor` | Decorate / *the room* | Pynt / *stuen* |
-| 8 | `two` | When it's grown, / a kitten *moves in* | Så flytter / *en killing ind* |
-| 9 | `night` | It sleeps at night, / and it *never dies* | Den sover trygt, / og den *dør aldrig* |
+| 1 | `room` | Your own kitten / to [look after]<br>Feed it, wash it, play with it and put it to bed.<br>Stickers: No ads, Works offline | Din egen killing / at [passe på]<br>Mad, bad, leg og sengetid.<br>Stickers: Ingen reklamer, Virker offline |
+| 2 | `gate` | Purchases are / [for grown-ups]<br>No ads. A times-table question guards Pro.<br>Stickers: No subscription, No account | Køb er / [for voksne]<br>Ingen reklamer, og et gangestykke låser Pro.<br>Stickers: Intet abonnement, Ingen konto |
+| 3 | `bake` | Bake cookies / [in the kitchen]<br>Fish cookies, from fish and flour to the jar.<br>Stickers: Pro, Every batch turns out | Bag småkager / [i køkkenet]<br>Fisk og mel, ovnen, og så i krukken.<br>Stickers: Pro, Kagerne lykkes hver gang |
+| 4 | `fish` | In the garden, / it [catches fish]<br>Tap the fish, and it leaps after them.<br>Stickers: Pro, A pond and an apple tree | Ude i haven / [fanger den fisk]<br>Tryk på fiskene, så springer den efter dem.<br>Stickers: Pro, En dam og et æbletræ |
+| 5 | `hide` | Hide and seek. / [Nobody loses.]<br>Look for a tail or two ears.<br>Stickers: Pro, No timer | Gemmeleg. / [Ingen taber.]<br>Kig efter en hale eller to ører.<br>Stickers: Pro, Ingen tidsgrænse |
+| 6 | `wardrobe` | Earn hearts, / [dress it up]<br>Hearts are never spent.<br>Stickers: Nine coats, Seven accessories | Få hjerter, / [og pynt den]<br>Hjerterne bliver aldrig brugt op.<br>Stickers: Ni pelsfarver, Syv slags pynt |
+| 7 | `decor` | Decorate / [the room]<br>Hearts unlock things for the room too.<br>Stickers: Six things for the room | Pynt / [stuen]<br>Hjerterne låser også ting til stuen op.<br>Stickers: Seks ting til stuen |
+| 8 | `two` | A kitten / [moves in]<br>Once your cat is grown up.<br>Stickers: Pro | En killing / [flytter ind]<br>Når din kat er voksen. Én skål mætter begge.<br>Stickers: Pro |
+| 9 | `night` | A kitten that / [never dies]<br>Forgotten, it's only sad until you come back.<br>Stickers: It never runs away | En killing, der / [aldrig dør]<br>En glemt kat er bare ked af det.<br>Stickers: Løber aldrig væk |
 
-The first shot says what it is, the second answers the parent's first worry, then the rest follows
-the play and the cat growing up, so the first three that show in search are three different
-rooms. Shots 1, 2, 4, 6 and 9 are 1.0's with the same captions; 3, 5, 7 and 8 show what 1.1
-adds: the kitchen, hide and seek (the cat under the rug), the room with everything put up, and a
-second cat. No prices on any shot, as Apple asks. The set is captured in summer, so no snow, blossom
-or leaves date it.
+`[phrase]` is the chip, in the accent. The first shot says what it is, the second answers the
+parent's first worry, then the rest follows the play and the cat growing up, so the first three
+that show in search are three different rooms. Shots 3, 5, 7 and 8 show what 1.1 adds: the
+kitchen, hide and seek (the cat under the rug), the room with everything put up, and a second cat.
+Every sticker is something the build has or shows, and none sits over what carries the shot. No
+prices on any shot, as Apple asks. The set is captured in summer, so no snow, blossom or leaves
+date it.
 
 ## Making it again
 
@@ -39,10 +40,19 @@ or leaves date it.
    own date. The crop uses Pillow from the hub's virtualenv (`HUB_PY` points elsewhere).
 2. **Compose** with the IAMJARL hub's poster tool, with the hub cloned next to this repo:
    ```bash
-   python3 ../iamjarl-strategy/tools/appstore_screenshots.py batch appstore/manifest.json
+   cd appstore && ../../iamjarl-strategy/.venv/bin/python ../../iamjarl-strategy/tools/appstore_screenshots.py batch manifest.json
    ```
-   `manifest.json` holds the captions, the light warm ground and the pink accent (`#C2416A`,
-   above 3:1 on the ground). Captions alternate top and bottom; the top ones bleed.
+   The posters follow the portfolio's concept from 2026-11-26 (the hub's `DESIGN.md`, "The owner's
+   reference sets"), on Whiskerling's own light warm ground and pink accent (`#C2416A`):
+   - a large, heavy, centred headline with one phrase in a `[chip]`, and one short muted subline
+     under it on a single line;
+   - the whole screen in the drawn iPad, never cropped (`shot_scale` 0.7, no bleed), on a soft
+     accent glow (`glow` 0.16);
+   - at most three tilted stickers at the edges, each a fact the build has or shows, never a
+     price or a claim nobody can check.
+
+   Break the headline by hand so the chip phrase stays whole, and keep the subline short enough
+   for one line; the tool wraps anything longer.
 3. **Check** the captions (no em-dashes, no hype) and that the tool printed no warnings, then
    upload through App Store Connect's Asset Library.
 
