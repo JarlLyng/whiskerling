@@ -11,20 +11,21 @@ is the 13-inch iPad slot (2064 × 2752), which App Store Connect scales for the 
 | 1 | `room` | Your own kitten / to [look after]<br>Feed it, wash it, play with it and put it to bed.<br>Stickers: No ads, Works offline | Din egen killing / at [passe på]<br>Mad, bad, leg og sengetid.<br>Stickers: Ingen reklamer, Virker offline |
 | 2 | `gate` | Purchases are / [for grown-ups]<br>No ads. A times-table question guards Pro.<br>Stickers: No subscription, No account | Køb er / [for voksne]<br>Ingen reklamer, og et gangestykke låser Pro.<br>Stickers: Intet abonnement, Ingen konto |
 | 3 | `bake` | Bake cookies / [in the kitchen]<br>Fish cookies, from fish and flour to the jar.<br>Stickers: Pro, Every batch turns out | Bag småkager / [i køkkenet]<br>Fisk og mel, ovnen, og så i krukken.<br>Stickers: Pro, Kagerne lykkes hver gang |
-| 4 | `fish` | In the garden, / it [catches fish]<br>Tap the fish, and it leaps after them.<br>Stickers: Pro, A pond and an apple tree | Ude i haven / [fanger den fisk]<br>Tryk på fiskene, så springer den efter dem.<br>Stickers: Pro, En dam og et æbletræ |
+| 4 | `fish` | In the garden, / it [catches fish]<br>Tap the fish, and it leaps after them.<br>Stickers: Pro, Twelve fish to catch | Ude i haven / [fanger den fisk]<br>Tryk på fiskene, så springer den efter dem.<br>Stickers: Pro, Tolv fisk at fange |
 | 5 | `hide` | Hide and seek. / [Nobody loses.]<br>Look for a tail or two ears.<br>Stickers: Pro, No timer | Gemmeleg. / [Ingen taber.]<br>Kig efter en hale eller to ører.<br>Stickers: Pro, Ingen tidsgrænse |
-| 6 | `wardrobe` | Earn hearts, / [dress it up]<br>Hearts are never spent.<br>Stickers: Nine coats, Seven accessories | Få hjerter, / [og pynt den]<br>Hjerterne bliver aldrig brugt op.<br>Stickers: Ni pelsfarver, Syv slags pynt |
-| 7 | `decor` | Decorate / [the room]<br>Hearts unlock things for the room too.<br>Stickers: Six things for the room | Pynt / [stuen]<br>Hjerterne låser også ting til stuen op.<br>Stickers: Seks ting til stuen |
-| 8 | `two` | A kitten / [moves in]<br>Once your cat is grown up.<br>Stickers: Pro | En killing / [flytter ind]<br>Når din kat er voksen. Én skål mætter begge.<br>Stickers: Pro |
-| 9 | `night` | A kitten that / [never dies]<br>Forgotten, it's only sad until you come back.<br>Stickers: It never runs away | En killing, der / [aldrig dør]<br>En glemt kat er bare ked af det.<br>Stickers: Løber aldrig væk |
+| 6 | `wardrobe` | Earn hearts, / [dress it up]<br>Hearts are never spent.<br>Stickers: Nine coats with Pro | Få hjerter, / [og pynt den]<br>Hjerterne bliver aldrig brugt op.<br>Stickers: Ni pelsfarver med Pro |
+| 7 | `decor` | Decorate / [the room]<br>Hearts unlock things for the room too.<br>Stickers: Most with Pro | Pynt / [stuen]<br>Hjerterne låser også ting til stuen op.<br>Stickers: De fleste med Pro |
+| 8 | `two` | A kitten / [moves in]<br>Once your cat is grown up.<br>Stickers: Pro | En killing / [flytter ind]<br>Når din kat er voksen.<br>Stickers: Pro |
+| 9 | `night` | Asleep at night. / [It never dies.]<br>Forgotten, it's only sad until you come back.<br>Stickers: It never runs away | Sover om natten. / [Den dør aldrig.]<br>En glemt kat er bare ked af det.<br>Stickers: Løber aldrig væk |
 
 `[phrase]` is the chip, in the accent. The first shot says what it is, the second answers the
-parent's first worry, then the rest follows the play and the cat growing up, so the first three
-that show in search are three different rooms. Shots 3, 5, 7 and 8 show what 1.1 adds: the
-kitchen, hide and seek (the cat under the rug), the room with everything put up, and a second cat.
-Every sticker is something the build has or shows, and none sits over what carries the shot. No
-prices on any shot, as Apple asks. The set is captured in summer, so no snow, blossom or leaves
-date it.
+parent's first worry, then the rest follows the play and the cat growing up, so the first three that
+show in search are three different rooms. Shots 3, 5, 7 and 8 show what 1.1 adds: the kitchen, hide
+and seek (the cat under the rug), the room with everything put up, and a second cat. Every sticker
+is something the build has or shows, and a count of things Pro unlocks says so ("Nine coats with
+Pro"), since only two of each kind are free. No sticker covers anything in the scene: each sits on
+plain wall, floor, tiles or grass. No prices on any shot, as Apple asks. The set is captured in
+summer, so no snow, blossom or leaves date it.
 
 ## Making it again
 
@@ -49,7 +50,9 @@ date it.
    - the whole screen in the drawn iPad, never cropped (`shot_scale` 0.7, no bleed), on a soft
      accent glow (`glow` 0.16);
    - at most three tilted stickers at the edges, each a fact the build has or shows, never a
-     price or a claim nobody can check.
+     price or a claim nobody can check. A count of something Pro unlocks names Pro. A sticker sits
+     on empty wall, floor or grass, never over the cat, a dish, a menu or the bar, and keeps clear
+     of the poster's edge (its right side at most 0.96 of the width), so its shadow is not cut.
 
    Break the headline by hand so the chip phrase stays whole, and keep the subline short enough
    for one line; the tool wraps anything longer.
