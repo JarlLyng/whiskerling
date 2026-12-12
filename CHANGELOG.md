@@ -6,7 +6,7 @@ All notable changes to Whiskerling are listed here. The format follows
 
 ## [Unreleased]
 
-## [1.1.0] - not released yet
+## [1.1.0] - 2026-12-12 (build 9)
 
 ### Added
 - Seasons, from the iPad's date. Snow falls past the window and piles on the sill in winter,
