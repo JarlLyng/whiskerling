@@ -127,13 +127,44 @@ struct PaywallView: View {
     @ScaledMetric(relativeTo: .title) private var iconWidth: CGFloat = 36
 
     var body: some View {
-        // Centred when it fits, scrolling when it doesn't (an iPad mini in landscape with the
-        // offline note), so no line is ever cut short.
+        // All of it, centred, when it fits. When it doesn't, which since 1.1 is the sheet on
+        // every iPad, the rows scroll and the price and the buttons stay in view below them, so
+        // a grown-up never has to find the button. With the largest text and the offline note
+        // the buttons themselves may not fit; then they scroll too, in at most 60 % of the sheet.
         GeometryReader { geo in
-            ScrollView {
-                content.frame(maxWidth: .infinity, minHeight: geo.size.height)
+            ViewThatFits(in: .vertical) {
+                VStack(spacing: Tokens.Spacing.xl) {
+                    header
+                    actions
+                }
+                .padding(Tokens.Spacing.xxl)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                ScrollView {
+                    header
+                        .padding([.horizontal, .top], Tokens.Spacing.xxl)
+                        .padding(.bottom, Tokens.Spacing.xl)
+                        .frame(maxWidth: .infinity)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .scrollIndicatorsFlash(onAppear: true)
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    AtMostHeight(height: geo.size.height * 0.6) {
+                        ViewThatFits(in: .vertical) {
+                            pinnedActions
+                            ScrollView { pinnedActions }.scrollBounceBehavior(.basedOnSize)
+                        }
+                    }
+                    .background(Theme.card)
+                    // a soft edge over the rows says there is more to scroll to
+                    .overlay(alignment: .top) {
+                        LinearGradient(colors: [Theme.card.opacity(0), Theme.card], startPoint: .top, endPoint: .bottom)
+                            .frame(height: Tokens.Spacing.xxl)
+                            .offset(y: -Tokens.Spacing.xxl)
+                            .allowsHitTesting(false)
+                    }
+                }
             }
-            .scrollBounceBehavior(.basedOnSize)
         }
         .task { await store.loadProduct() }
         .alert(L10n.purchaseTitle, isPresented: Binding(get: { store.purchaseError != nil }, set: { if !$0 { store.purchaseError = nil } })) {
@@ -143,7 +174,8 @@ struct PaywallView: View {
         }
     }
 
-    private var content: some View {
+    /// The title and what Pro gives.
+    private var header: some View {
         VStack(spacing: Tokens.Spacing.xl) {
             VStack(spacing: Tokens.Spacing.sm) {
                 Text(verbatim: L10n.proTitle).themeFont(34, .heavy).multilineTextAlignment(.center)
@@ -158,7 +190,20 @@ struct PaywallView: View {
                 row("lock.shield.fill", L10n.proPrivateTitle, L10n.proPrivateBody)
             }
             .frame(maxWidth: typeSize.isAccessibilitySize ? 640 : 460, alignment: .leading)
+        }
+    }
 
+    private var pinnedActions: some View {
+        actions
+            .padding(.horizontal, Tokens.Spacing.xxl)
+            .padding(.top, Tokens.Spacing.lg)
+            .padding(.bottom, Tokens.Spacing.xxl)
+            .frame(maxWidth: .infinity)
+    }
+
+    /// The price and the buttons, or the thanks once Pro is bought.
+    private var actions: some View {
+        VStack(spacing: Tokens.Spacing.lg) {
             if store.isPro {
                 Text(verbatim: L10n.proUnlocked).themeFont(20).foregroundStyle(Theme.chosen)
                 Button(L10n.close, action: onClose).themeFont(20)
@@ -187,7 +232,6 @@ struct PaywallView: View {
                 .themeFont(17, .semibold)
             }
         }
-        .padding(Tokens.Spacing.xxl)
     }
 
     @ViewBuilder private var restoreAndNotNow: some View {
@@ -203,6 +247,21 @@ struct PaywallView: View {
                 Text(verbatim: body).themeFont(16, .regular).foregroundStyle(Theme.muted)
             }
         }
+    }
+}
+
+/// Offers its view at most `height` and takes the size the view wants, where a frame with a
+/// maximum height would grow to that maximum.
+private struct AtMostHeight: Layout {
+    var height: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let view = subviews.first else { return .zero }
+        return view.sizeThatFits(ProposedViewSize(width: proposal.width, height: min(proposal.height ?? height, height)))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
     }
 }
 

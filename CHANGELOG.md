@@ -6,6 +6,12 @@ All notable changes to Whiskerling are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- The price and the buttons on the Pro screen stay in view. Since 1.1 the list of what Pro gives
+  was taller than the grown-ups' sheet on every iPad, so the button to buy was below the edge
+  and a grown-up had to scroll to find it. Now the list scrolls on its own above the price,
+  Restore purchase and Not now, and all of it shows at once where there is room.
+
 ## [1.1.0] - 2026-12-12 (build 9)
 
 ### Added
