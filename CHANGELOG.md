@@ -6,6 +6,8 @@ All notable changes to Whiskerling are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-17 (build 10)
+
 ### Fixed
 - The price and the buttons on the Pro screen stay in view. Since 1.1 the list of what Pro gives
   was taller than the grown-ups' sheet on every iPad, so the button to buy was below the edge
