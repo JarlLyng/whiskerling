@@ -61,16 +61,19 @@ summer, so no snow, blossom or leaves date it.
 
 ## The review screenshot for Pro
 
-`1.0/review/pro-paywall-en.png` is the in-app purchase's review screenshot. App Review sees it, and
-the store never shows it, so it shows the price. It is the paywall in English, full size for the
-13-inch iPad (2064 × 2752). It was uploaded to Whiskerling Pro on 2026-11-19. Once uploaded, it can
-be replaced but not removed.
+`1.1/review/pro-paywall-en.png` is the in-app purchase's review screenshot. App Review sees it, and
+the store never shows it, so it shows the price. It is the paywall from 1.1 in English, full size
+for the 13-inch iPad (2064 × 2752), with every row of what Pro gives. It replaces the 1.0 paywall,
+which was uploaded to Whiskerling Pro on 2026-11-19; a review screenshot, once uploaded, can be
+replaced but not removed. In 1.1 the paywall is taller than its sheet, so it is scrolled to the
+end for the shot: the price shows, and the title sits above the edge.
 
 The screenshot mode can't make it, because it shows Pro as bought. To make it again:
 
 1. Set a 13-inch iPad simulator to US English, and run the `Whiskerling` scheme on it from Xcode.
    Only a run from Xcode uses `Whiskerling.storekit`, which gives the price (DKK 29.00 on its
-   Danish storefront).
-2. Bring a new kitten home, tap the locked garden and answer the gate.
-3. `xcrun simctl io <simulator-udid> screenshot`, and save it as RGB, since the simulator writes an
-   alpha channel the screenshot doesn't use.
+   Danish storefront). `xcrun simctl status_bar <simulator-udid> override --time
+   2026-12-12T08:41:00.000Z` shows 9:41 in Danish time, as on the earlier shot.
+2. Bring a new kitten home, tap Go to, then the locked garden, and answer the gate.
+3. Scroll the paywall to its end, then `xcrun simctl io <simulator-udid> screenshot`, and save it as
+   RGB, since the simulator writes an alpha channel the screenshot doesn't use.
