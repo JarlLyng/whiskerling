@@ -67,6 +67,11 @@ struct SaveState: Codable, Equatable {
     var companion: CatRecord?
     /// Fish cookies in the kitchen's jar (#38). Optional, so older saves load; nil is none.
     var cookies: Int?
+    /// The album's pictures, oldest first (#63). The pictures are files; this is the list.
+    /// Optional, so older saves load; nil is a cat from before the album.
+    var album: [AlbumEntry]?
+    /// Big days waiting for their picture, taken when the living room is in view with the light on.
+    var albumDue: [AlbumEntry]?
 
     init(name: String, coat: String, now: Date = Date()) {
         self.name = name

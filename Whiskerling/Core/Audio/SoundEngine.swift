@@ -30,6 +30,13 @@ final class SoundEngine {
     func nom() { play("nom") { s in self.tone(&s, .triangle, 250, 150, 0.1, 0.22) } }
     func plop() { play("plop") { s in self.tone(&s, .sine, 320, 90, 0.2, 0.3) } }
     func jump() { play("jump") { s in self.tone(&s, .triangle, 300, 650, 0.14, 0.12) } }
+    /// A camera's click for a picture for the album (#63): two short, soft clacks.
+    func shutter() {
+        play("shutter") { s in
+            self.tone(&s, .square, 1700, 900, 0.03, 0.06)
+            self.tone(&s, .square, 1300, 650, 0.04, 0.05, at: 0.08)
+        }
+    }
     func chime() {
         play("chime") { s in
             self.tone(&s, .sine, 988, nil, 0.28, 0.16)

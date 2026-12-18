@@ -65,6 +65,7 @@ extension World {
         burst(.sparkle, buddy.x, buddy.y - 150 * U, count: 14, speed: 180 * U, life: 1, size: 9 * U)
         sound.fanfare()
         post(.toast(L10n.adopted(name, friend)))
+        noteMoment(.friend, name: name, friend: friend)
         persist()
         hudDue = true
     }
@@ -106,6 +107,7 @@ extension World {
         sound.fanfare()
         addHearts(5, at: CGPoint(x: buddy.x, y: buddy.y - 160 * U))
         burst(.sparkle, buddy.x, buddy.y - 150 * U, count: 20, speed: 220 * U, life: 1.2, size: 10 * U)
+        noteMoment(st == Catalog.stages.count - 1 ? .grownUp : .young, name: rec.name)
         if st == Catalog.stages.count - 1 {
             party = Party(kind: .grownUp)
             save!.companion!.grownUpParty = true
@@ -122,6 +124,7 @@ extension World {
         sound.fanfare()
         addHearts(5, at: CGPoint(x: buddy.x, y: buddy.y - 160 * U))
         party = Party(kind: .birthday(passed))
+        noteMoment(.birthday, name: rec.name, age: passed)
         buddySay(L10n.birthdayAge(passed), 4)
         persist()
     }

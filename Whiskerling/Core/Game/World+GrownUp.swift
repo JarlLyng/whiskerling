@@ -54,6 +54,7 @@ extension World {
         addHearts(5)
         burst(.sparkle, cat.x, cat.y - 150 * U, count: 20, speed: 220 * U, life: 1.2, size: 10 * U)
         startParty(.birthday(passed))
+        noteMoment(.birthday, name: s.name, age: passed)
         meowSay(L10n.birthdayAge(passed), 4)
         persist()
     }

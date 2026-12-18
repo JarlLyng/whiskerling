@@ -95,6 +95,13 @@ states, open issues and plans go stale: they live in `CHANGELOG.md`, GitHub and 
   some. The cat sits on the counter while it bakes, looks in the fridge and now and then takes a
   cookie. "Go to" chooses between the living room, the kitchen and the garden.
 - Stroke the cat to pet it (purring); tap it to hear what it needs.
+- The album (the 📷 button, free): the app keeps a picture of the living room on each big day (the
+  day the cat came, becoming a young cat, the grown-up party, each birthday, a second cat moving in),
+  taken on the next visit with the light on if nobody was there. A cat from before the album starts
+  it with "the day the album began". With Pro the child takes pictures of their own (a hundred at
+  most; a full album says so and nothing goes by itself) and can throw them away; the big days stay.
+  The pictures are JPEG files in Application Support: no Photos access, no camera, no sharing.
+  Start over removes the album.
 - Hearts come from caring and are never spent. They unlock accessories: bow and bell free;
   flowers, sunglasses, top hat, scarf and crown with Pro. Coats change in the wardrobe.
 - After the crown, hearts unlock things for the living room, put up and taken away in the
@@ -125,6 +132,7 @@ states, open issues and plans go stale: they live in `CHANGELOG.md`, GitHub and 
 - No accounts, iCloud sync, backend or network calls besides the App Store purchase.
 - No ads, subscription, analytics or crash reporting (Kids category).
 - No multiplayer, chat, sharing or social features. No push notifications.
+- The album's pictures can't be saved to Photos, shared or printed; they stay in the app.
 - No iPhone, Mac or Apple Watch version (iPad only for now).
 - The cat cannot die or run away, and neither can a second cat; only Start over removes cats.
 - No games besides the feather, Catch the fish and hide and seek; no rooms besides the living room, the kitchen and the garden.
@@ -157,7 +165,8 @@ Under `Whiskerling/`:
 - `Core/Game/World.swift`: the game. `World+Draw.swift` and `Core/Drawing/CatArt.swift` draw the
   room and the cat; `World+Garden.swift` and `World+GardenDraw.swift` the garden and Catch the fish;
   `World+Hide.swift` hide and seek; `World+Kitchen.swift` and `World+Bake.swift` the kitchen and
-  baking; `World+Buddy.swift` the second cat.
+  baking; `World+Buddy.swift` the second cat; `World+Album.swift` and `Album.swift` the album, and
+  `Features/Game/AlbumView.swift` its pages.
 - `Core/Game/SaveState.swift`: the saved cat and time passing. `GameModel.swift`: the SwiftUI
   bridge and Pro unlocks. `Core/Store/Store.swift`: StoreKit 2.
 - `Features/`: the SwiftUI screens. At the repo root: `appstore/` (screenshots) and `public/`

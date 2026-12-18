@@ -541,7 +541,7 @@ extension World {
     }
 
     private func drawBubble(_ p: Pen) {
-        guard let b = bubble else { return }
+        guard let b = bubble, !stillDrawing else { return }
         // anchored on whichever cat is speaking (#21)
         let c = b.buddy && hasCompanion ? buddy : cat
         let s = b.buddy && hasCompanion ? buddyScale : catScale, head = b.buddy && hasCompanion ? buddyStage.head : stage.head

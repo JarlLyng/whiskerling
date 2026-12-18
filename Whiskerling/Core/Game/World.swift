@@ -95,8 +95,22 @@ final class World {
     var save: SaveState?
     var isPro = false
     let sound: SoundEngine
-    /// Where the cat is saved. The tests use their own suite so they never touch a real cat.
-    var defaults: UserDefaults = .standard
+    /// Where the cat is saved. The tests use their own suite so they never touch a real cat, and
+    /// then the album's pictures go to a folder of their own too.
+    var defaults: UserDefaults = .standard {
+        didSet {
+            if defaults !== UserDefaults.standard {
+                albumFolder = FileManager.default.temporaryDirectory
+                    .appendingPathComponent("Album-\(UUID().uuidString)", isDirectory: true)
+            }
+        }
+    }
+    /// Where the album's pictures are kept (#63).
+    var albumFolder = AlbumStore.defaultFolder
+    /// Counts down while a big day waits for its picture.
+    var albumWait: CGFloat = World.momentDelay
+    /// True while the room is drawn into a picture for the album, which leaves out speech bubbles.
+    var stillDrawing = false
     private(set) var events: [WorldEvent] = []
 
     private(set) var mode: GameMode = .normal
@@ -228,7 +242,11 @@ final class World {
     // MARK: Lifecycle
 
     func startNewCat(name: String, coat: String) {
+        AlbumStore.removeAll(in: albumFolder)
+        AlbumThumbnails.forgetAll()
         save = SaveState(name: name, coat: coat)
+        save!.album = []
+        noteMoment(.arrived, name: name)
         SaveStore.save(save, to: defaults)
         resetCat()
         meowSay(L10n.hello(name), 4)
@@ -237,6 +255,7 @@ final class World {
 
     func loadExisting(_ s: SaveState) {
         save = s
+        beginAlbumIfNeeded()
         resetCat()
         afterAway(save!.catchUp())
         SaveStore.save(save, to: defaults)
@@ -246,6 +265,8 @@ final class World {
         save = nil
         buddy = CatState()
         SaveStore.save(nil, to: defaults)
+        AlbumStore.removeAll(in: albumFolder)
+        AlbumThumbnails.forgetAll()
         bubble = nil; bowl = nil; parts.removeAll(); ripples.removeAll()
         setMode(.normal)
         sound.stopPurr()
@@ -297,6 +318,7 @@ final class World {
             addHearts(5)
             burst(.sparkle, cat.x, cat.y - 150 * U, count: 20, speed: 220 * U, life: 1.2, size: 10 * U)
             if st == Catalog.stages.count - 1 { startParty(.grownUp) }
+            noteMoment(st == Catalog.stages.count - 1 ? .grownUp : .young, name: s.name)
         }
     }
 
@@ -346,6 +368,7 @@ final class World {
         updateCat(dt)
         updateBuddy(dt)
         updateGrownUp(dt)
+        updateAlbum(dt)
         updateParts(dt)
         updateGarden(dt)
         if roomFade > 0 { roomFade -= dt }

@@ -6,6 +6,18 @@ All notable changes to Whiskerling are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- The album. A 📷 button opens a book of polaroids of the cat's life. The app keeps a picture of
+  the room on each big day: the day the cat came, the day it became a young cat, the grown-up
+  party, each birthday and the day a second cat moved in. A day that happens while the app is
+  closed gets its picture on the next visit, with the light on, like the party. A cat from before
+  the album starts it with a picture of the first visit. With Pro the child can take pictures of
+  their own whenever they like, with a soft flash and a click, and throw them away again; the big
+  days stay. A full album says so, and nothing is thrown away by itself. The pictures stay on the
+  iPad: no Photos access, no camera and no sharing. Start over removes the album with the cats,
+  and its confirmation says so. The Pro screen has a row for it
+  ([#63](https://github.com/JarlLyng/whiskerling/issues/63)).
+
 ## [1.1.1] - 2026-12-17 (build 10)
 
 ### Fixed

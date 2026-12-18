@@ -39,6 +39,7 @@ enum Theme {
     static let sleep = Color(hex: "D9CCF2")
     static let dress = Color(hex: "FFC8DD")
     static let garden = Color(hex: "FCEFA0")
+    static let album = Color(hex: "B9E8E0")
     static let go = Color(hex: "7BD389")
 
     static func meter(_ v: Double) -> Color {

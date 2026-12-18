@@ -186,6 +186,7 @@ struct PaywallView: View {
                 row("crown.fill", L10n.proItemsTitle, L10n.proItemsBody)
                 row("leaf.fill", L10n.proGardenTitle, L10n.proGardenBody)
                 row("pawprint.fill", L10n.proSecondCatTitle, L10n.proSecondCatBody)
+                row("camera.fill", L10n.proAlbumTitle, L10n.proAlbumBody)
                 row("sparkles", L10n.proFutureTitle, L10n.proFutureBody)
                 row("lock.shield.fill", L10n.proPrivateTitle, L10n.proPrivateBody)
             }
