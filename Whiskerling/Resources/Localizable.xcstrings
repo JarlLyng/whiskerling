@@ -1,6 +1,23 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "action.album": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album"
+          }
+        }
+      }
+    },
     "action.close": {
       "extractionState": "manual",
       "localizations": {
@@ -252,6 +269,244 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose a kitten to live with %@"
+          }
+        }
+      }
+    },
+    "album.arrived": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ flytter ind"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ comes home"
+          }
+        }
+      }
+    },
+    "album.began": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dagen, albummet begyndte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The day the album began"
+          }
+        }
+      }
+    },
+    "album.birthday": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ fylder %lld år"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ turns %lld"
+          }
+        }
+      }
+    },
+    "album.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det første billede kommer snart."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The first picture comes soon."
+          }
+        }
+      }
+    },
+    "album.friend": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ flytter ind hos %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ comes to live with %@"
+          }
+        }
+      }
+    },
+    "album.full": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albummet er fuldt. Smid et af dine egne billeder ud for at gøre plads."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The album is full. Throw away one of your own pictures to make room."
+          }
+        }
+      }
+    },
+    "album.grownUp": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ er blevet voksen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ grows up"
+          }
+        }
+      }
+    },
+    "album.keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behold det"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep it"
+          }
+        }
+      }
+    },
+    "album.take": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag et billede"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take a picture"
+          }
+        }
+      }
+    },
+    "album.taken": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Billedet er i albummet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The picture is in the album"
+          }
+        }
+      }
+    },
+    "album.throwAway": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smid ud"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Throw away"
+          }
+        }
+      }
+    },
+    "album.throwAwayAsk": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vil du smide billedet ud?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Throw away this picture?"
+          }
+        }
+      }
+    },
+    "album.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albummet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The album"
+          }
+        }
+      }
+    },
+    "album.young": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ er blevet en ung kat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is a young cat"
           }
         }
       }
@@ -1469,13 +1724,13 @@
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Er du sikker? Tryk igen for at sige farvel til %@."
+            "value": "Er du sikker? Tryk igen for at sige farvel til %@ og albummet."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Are you sure? Tap again to say goodbye to %@."
+            "value": "Are you sure? Tap again to say goodbye to %@ and the album."
           }
         }
       }
@@ -1578,6 +1833,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Happy"
+          }
+        }
+      }
+    },
+    "pro.album.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag billeder af kattene til albummet, når du har lyst. Billederne fra de store dage får alle katte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take pictures of the cats for the album whenever you like. The pictures of the big days are there for every cat."
+          }
+        }
+      }
+    },
+    "pro.album.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine egne billeder"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pictures of your own"
           }
         }
       }

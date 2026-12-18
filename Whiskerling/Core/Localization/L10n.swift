@@ -186,7 +186,7 @@ enum L10n {
     static var save: String { String(localized: "menu.save", defaultValue: "Save") }
     static func twoNames(_ first: String, _ second: String) -> String { String(localized: "menu.twoNames", defaultValue: "\(first) and \(second)") }
     static func startOverConfirm(_ name: String) -> String {
-        String(localized: "menu.startOverConfirm", defaultValue: "Are you sure? Tap again to say goodbye to \(name).")
+        String(localized: "menu.startOverConfirm", defaultValue: "Are you sure? Tap again to say goodbye to \(name) and the album.")
     }
 
     // MARK: Pro
@@ -215,6 +215,10 @@ enum L10n {
     static func newFriend(_ name: String) -> String { String(localized: "say.newFriend", defaultValue: "Hi, \(name)! Welcome home 😺") }
     static func adopted(_ name: String, _ friend: String) -> String {
         String(localized: "toast.adopted", defaultValue: "\(name) has come to live with \(friend)! 🏠")
+    }
+    static var proAlbumTitle: String { String(localized: "pro.album.title", defaultValue: "Pictures of your own") }
+    static var proAlbumBody: String {
+        String(localized: "pro.album.body", defaultValue: "Take pictures of the cats for the album whenever you like. The pictures of the big days are there for every cat.")
     }
     static var proFutureTitle: String { String(localized: "pro.future.title", defaultValue: "More to come") }
     static var proFutureBody: String {
@@ -356,5 +360,34 @@ enum L10n {
         [String(localized: "say.dressed1", defaultValue: "Don't I look nice? 😸"),
          String(localized: "say.dressed2", defaultValue: "I love it!"),
          String(localized: "say.dressed3", defaultValue: "Thank you! ❤️")]
+    }
+
+    // MARK: The album (#63)
+    static var albumButton: String { String(localized: "action.album", defaultValue: "Album") }
+    static var albumTitle: String { String(localized: "album.title", defaultValue: "The album") }
+    static var takePicture: String { String(localized: "album.take", defaultValue: "Take a picture") }
+    static var albumEmpty: String { String(localized: "album.empty", defaultValue: "The first picture comes soon.") }
+    static var albumFull: String {
+        String(localized: "album.full", defaultValue: "The album is full. Throw away one of your own pictures to make room.")
+    }
+    static var throwAway: String { String(localized: "album.throwAway", defaultValue: "Throw away") }
+    static var throwAwayAsk: String { String(localized: "album.throwAwayAsk", defaultValue: "Throw away this picture?") }
+    static var keepIt: String { String(localized: "album.keep", defaultValue: "Keep it") }
+    static var pictureTaken: String { String(localized: "album.taken", defaultValue: "The picture is in the album") }
+    static func albumCaption(_ entry: AlbumEntry) -> String {
+        let name = entry.name
+        switch entry.kind {
+        case .arrived: return String(localized: "album.arrived", defaultValue: "\(name) comes home")
+        case .young: return String(localized: "album.young", defaultValue: "\(name) is a young cat")
+        case .grownUp: return String(localized: "album.grownUp", defaultValue: "\(name) grows up")
+        case .birthday:
+            let n = entry.age ?? 1
+            return String(localized: "album.birthday", defaultValue: "\(name) turns \(n)")
+        case .friend:
+            let friend = entry.friend ?? ""
+            return String(localized: "album.friend", defaultValue: "\(name) comes to live with \(friend)")
+        case .began: return String(localized: "album.began", defaultValue: "The day the album began")
+        case .own: return name
+        }
     }
 }

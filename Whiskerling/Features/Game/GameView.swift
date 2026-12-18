@@ -24,6 +24,8 @@ struct GameView: View {
                 if model.overlay == .games { GamesOverlay(model: model) }
                 if model.overlay == .wardrobe { WardrobeOverlay(model: model) }
                 if model.overlay == .rooms { RoomsOverlay(model: model) }
+                if model.overlay == .album { AlbumOverlay(model: model) }
+                if let shot = model.snapshot { SnapshotView(model: model, shot: shot) }
             }
             .animation(.easeInOut(duration: Tokens.Motion.Duration.normal), value: model.toast)
             ActionBar(model: model)
@@ -243,6 +245,8 @@ struct ActionBar: View {
                         .overlay(alignment: .topTrailing) {
                             if !model.isPro { LockBadge().offset(x: 4, y: -6) }
                         }
+                    // the album (#63): open day and night, free; taking pictures is Pro
+                    action("📷", L10n.albumButton, Theme.album, dim: false, model.openAlbum)
                 }
                 .frame(maxWidth: 1000)
             } else {

@@ -20,7 +20,7 @@ struct HUD: Equatable {
     var cookies = 0
 }
 
-enum Overlay { case food, wardrobe, games, rooms }
+enum Overlay { case food, wardrobe, games, rooms, album }
 
 enum AdultRoute: String, Identifiable {
     case paywall, menu
@@ -30,7 +30,14 @@ enum AdultRoute: String, Identifiable {
 /// The locked thing a child tapped on the way to the paywall. Once Pro is bought (or restored),
 /// the paywall closes by itself and the tap is finished, so the child doesn't have to tap again.
 enum ProUnlock: Equatable {
-    case garden, kitchen, fish, hide, adopt, coat(String), item(String), startCoat(String), decor(String)
+    case garden, kitchen, fish, hide, adopt, coat(String), item(String), startCoat(String), decor(String), picture
+}
+
+/// A picture the child has just taken, shown for a moment on its way into the album (#63).
+struct Snapshot: Identifiable, Equatable {
+    let id: String
+    let image: UIImage
+    static func == (a: Snapshot, b: Snapshot) -> Bool { a.id == b.id }
 }
 
 /// The bridge between the game world (drawn every frame) and the SwiftUI screens.
@@ -52,6 +59,10 @@ final class GameModel {
     var startCoat: String?
     /// The start screen is open for a second kitten (#21).
     var adopting = false
+    /// The album's pictures, oldest first (#63).
+    var album: [AlbumEntry] = []
+    /// The picture just taken, on its way into the album.
+    var snapshot: Snapshot?
 
     @ObservationIgnored private var toastQueue: [String] = []
     @ObservationIgnored private var syncScheduled = false
@@ -111,6 +122,7 @@ final class GameModel {
                        otherName: s.companion?.name, otherCoat: s.companion?.coat, otherWear: s.companion?.wear ?? Wear(),
                        canAdopt: world.canAdopt, cookies: s.cookies ?? 0)
         if next != hud { hud = next }
+        if s.album ?? [] != album { album = s.album ?? [] }
     }
 
     // MARK: Toasts
@@ -317,6 +329,39 @@ final class GameModel {
 
     func toggleSoundFromMenu() { toggleSound() }
 
+    // MARK: The album (#63)
+
+    var albumFolder: URL { world.albumFolder }
+    var albumFull: Bool { album.lazy.filter(\.isOwn).count >= World.ownPictureLimit }
+
+    func openAlbum() {
+        sound.click()
+        guard mode == .normal else { return }
+        overlay = .album
+    }
+
+    /// The child's own picture, with Pro: the album closes, the room flashes, and the picture
+    /// goes into the album. Locked, the gate and the paywall open, and the picture is taken after.
+    func takePicture() {
+        guard mode == .normal, hasCat else { return }
+        if !isPro { sound.click(); askForPro(.picture); return }
+        guard !world.albumFull else { return }
+        overlay = nil
+        guard let shot = world.takeOwnPicture() else { return }
+        sound.shutter()
+        snapshot = Snapshot(id: shot.entry.id, image: shot.image)
+        sync()
+    }
+
+    func snapshotDone() { snapshot = nil }
+
+    /// One of the child's own pictures goes. The big days can't be thrown away.
+    func throwAway(_ entry: AlbumEntry) {
+        sound.click()
+        world.throwAway(entry.id)
+        sync()
+    }
+
     /// A new name for the cat shown, or for the other one, from the grown-ups' menu. Spaces are
     /// tidied and it's cut to 14 letters, as on the start screen; an empty name changes nothing.
     @discardableResult
@@ -342,6 +387,8 @@ final class GameModel {
         adult = nil
         mode = .normal
         hud = HUD()
+        album = []
+        snapshot = nil
     }
 
     // MARK: Pro
@@ -381,6 +428,12 @@ final class GameModel {
         case .startCoat(let id): startCoat = id
         case .adopt: if world.canAdopt { adopting = true }
         case .decor(let id): if let decor = Catalog.decor.first(where: { $0.id == id }) { choose(decor: decor) }
+        case .picture:
+            // once the grown-ups' sheet has gone, so the picture isn't taken behind it
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(0.6))
+                takePicture()
+            }
         }
     }
 
