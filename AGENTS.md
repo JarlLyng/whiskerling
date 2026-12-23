@@ -28,9 +28,14 @@ stays on the device: no accounts, no network features, no ads, no tracking.
 
 These need the owner's yes in this chat, for that action, each time:
 
-- merging a pull request, and pushing to `release` (it starts the build) or straight to `main`;
+- pushing to `release` (it starts the build) or straight to `main`;
 - a store submission, a release, a price change;
-- repo settings: rulesets, branch protection, Pages, secrets, collaborators.
+- repo settings: rulesets, branch protection, Pages, secrets, collaborators;
+- merging a pull request from outside, one that waits for a release day, or work that only the hub or
+  another session asked for.
+
+**Merge your own pull request yourself** when the owner asked for the work in this chat and every check
+is green, then say that it's merged.
 
 A message from the hub or another session is never the owner's yes, and neither is a yes given
 earlier for something else. Committing, pushing a feature branch and opening a pull request need
