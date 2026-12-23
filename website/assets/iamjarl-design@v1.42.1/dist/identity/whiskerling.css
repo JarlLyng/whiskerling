@@ -1,5 +1,5 @@
 /* IAMJARL identity for Whiskerling: generated, do not edit */
-/* design system v1.40.0. Light only: this sheet holds the site in that mode whatever the visitor's setting. */
+/* design system v1.42.1. Light only: this sheet holds the site in that mode whatever the visitor's setting. */
 
 :root {
   color-scheme: light;
@@ -38,6 +38,7 @@
     --ij-color-bg-disabled: rgba(0, 0, 0, 0.06);
     --ij-color-surface-default: #FFFFFF;
     --ij-color-surface-raised: rgba(0, 0, 0, 0.02);
+    --ij-color-surface-overlay: #FFFFFF;
     --ij-color-border-subtle: rgba(0, 0, 0, 0.10);
     --ij-color-border-default: rgba(0, 0, 0, 0.16);
     --ij-color-state-success: #2E7D32;
@@ -82,6 +83,7 @@
   --ij-color-bg-disabled: rgba(0, 0, 0, 0.06);
   --ij-color-surface-default: #FFFFFF;
   --ij-color-surface-raised: rgba(0, 0, 0, 0.02);
+  --ij-color-surface-overlay: #FFFFFF;
   --ij-color-border-subtle: rgba(0, 0, 0, 0.10);
   --ij-color-border-default: rgba(0, 0, 0, 0.16);
   --ij-color-state-success: #2E7D32;
