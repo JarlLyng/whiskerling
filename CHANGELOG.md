@@ -6,7 +6,7 @@ All notable changes to Whiskerling are listed here. The format follows
 
 ## [Unreleased]
 
-## [1.2.0] - not released yet
+## [1.2.0] - 2026-12-23 (build 11)
 
 ### Added
 - The album. A 📷 button opens a book of polaroids of the cat's life. The app keeps a picture of
