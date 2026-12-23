@@ -1,4 +1,4 @@
-/* IAMJARL Design Tokens v1.40.0: generated, do not edit */
+/* IAMJARL Design Tokens v1.42.1: generated, do not edit */
 
 :root {
   /* Spacing */
@@ -151,6 +151,7 @@
   --ij-color-bg-disabled: rgba(0, 0, 0, 0.06);
   --ij-color-surface-default: #FFFFFF;
   --ij-color-surface-raised: rgba(0, 0, 0, 0.02);
+  --ij-color-surface-overlay: #FFFFFF;
   --ij-color-border-subtle: rgba(0, 0, 0, 0.10);
   --ij-color-border-default: rgba(0, 0, 0, 0.16);
   --ij-color-state-success: #2E7D32;
@@ -183,6 +184,7 @@
     --ij-color-bg-disabled: rgba(255, 255, 255, 0.07);
     --ij-color-surface-default: #000000;
     --ij-color-surface-raised: rgba(255, 255, 255, 0.03);
+    --ij-color-surface-overlay: #1C1C1E;
     --ij-color-border-subtle: rgba(255, 255, 255, 0.12);
     --ij-color-border-default: rgba(255, 255, 255, 0.18);
     --ij-color-state-success: #4CAF50;
@@ -216,6 +218,7 @@
   --ij-color-bg-disabled: rgba(0, 0, 0, 0.06);
   --ij-color-surface-default: #FFFFFF;
   --ij-color-surface-raised: rgba(0, 0, 0, 0.02);
+  --ij-color-surface-overlay: #FFFFFF;
   --ij-color-border-subtle: rgba(0, 0, 0, 0.10);
   --ij-color-border-default: rgba(0, 0, 0, 0.16);
   --ij-color-state-success: #2E7D32;
@@ -247,6 +250,7 @@
   --ij-color-bg-disabled: rgba(255, 255, 255, 0.07);
   --ij-color-surface-default: #000000;
   --ij-color-surface-raised: rgba(255, 255, 255, 0.03);
+  --ij-color-surface-overlay: #1C1C1E;
   --ij-color-border-subtle: rgba(255, 255, 255, 0.12);
   --ij-color-border-default: rgba(255, 255, 255, 0.18);
   --ij-color-state-success: #4CAF50;

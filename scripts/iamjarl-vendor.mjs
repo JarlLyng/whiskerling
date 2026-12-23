@@ -1,4 +1,4 @@
-// IAMJARL design system v1.40.0: generated from tools/vendor.mjs, do not edit
+// IAMJARL design system v1.42.1: generated from tools/vendor.mjs, do not edit
 // Takes one release of the IAMJARL design system into a static site, served
 // from the site's own origin: the owner's rule since 1.32.2 (#100). It does in
 // one command what the README's recipe does by hand, and what TonVault, Wean
@@ -19,8 +19,8 @@
 //      integrity;
 //   5. the generated pieces pasted again from the same tag, recognised by what
 //      they are rather than by a comment: the store buttons, the nav's call to
-//      action, the footer's cross-links, the Smart App Banner and the JSON-LD
-//      offer;
+//      action, the footer's cross-links (in the footer's language, #141), the
+//      Smart App Banner and the JSON-LD offer;
 //   6. older copies that no page loads any more, removed;
 //   7. git asked to track the copy (a repo-wide `dist/` in .gitignore drops it),
 //      and no page left loading the design system from jsDelivr.
@@ -120,6 +120,36 @@ const piece = file => {
 };
 const fragmentName = (id, code, placement, tone) => [id, code, placement === 'hero' ? null : placement, tone].filter(Boolean).join('.') + '.html';
 
+// The language a piece of the page is in, the way <ij-footer> reads it: the
+// nearest lang, on the element itself or one round it, else <html lang> (#141).
+// A walk over the tags before it; comments, scripts and styles are skipped.
+const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+function langAt(html, offset) {
+  const blank = m => ' '.repeat(m.length);
+  const text = html.slice(0, offset).replace(/<!--[\s\S]*?-->/g, blank).replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, blank);
+  const open = [];
+  for (const [, close, name, attrs] of text.matchAll(/<(\/?)([a-zA-Z][\w-]*)([^>]*)>/g)) {
+    const tag = name.toLowerCase();
+    if (close) { const i = open.map(e => e.tag).lastIndexOf(tag); if (i >= 0) open.length = i; continue; }
+    if (VOID.has(tag) || /\/\s*$/.test(attrs)) continue;
+    open.push({ tag, lang: (attrs.match(/\slang="([^"]*)"/) || [])[1] });
+  }
+  for (let i = open.length - 1; i >= 0; i--) if (open[i].lang) return open[i].lang;
+  return 'en';
+}
+
+// The footer's cross-links in the page's language: dist/footers/<app>.<lang>.html
+// when the release has it, else <app>.html. Norwegian pages say no, nb or nn,
+// and the store's Norwegian may be either, so each finds the other.
+const LANG_ALIASES = { no: ['no', 'nb'], nb: ['nb', 'no'], nn: ['nb', 'no'] };
+function footerFile(id, lang) {
+  const base = String(lang || 'en').toLowerCase().split(/[-_]/)[0];
+  for (const code of base === 'en' ? [] : LANG_ALIASES[base] ?? [base]) {
+    if (exists(`dist/footers/${id}.${code}.html`)) return `dist/footers/${id}.${code}.html`;
+  }
+  return `dist/footers/${id}.html`;
+}
+
 // 4 and 5, for one page's HTML. Returns the new HTML and what it pasted.
 function rework(html) {
   const pasted = [];
@@ -157,9 +187,9 @@ function rework(html) {
     (m, offset, s) => {
       const footer = s.slice(0, offset).match(/<ij-footer[^>]*\bapp="([^"]+)"[^>]*>(?![\s\S]*<ij-footer)/);
       if (!footer) return m;
-      const file = `dist/footers/${footer[1]}.html`;
+      const file = footerFile(footer[1], langAt(s, offset));
       if (!exists(file)) fail(`${tag} has no ${file}`);
-      pasted.push(`cross-links ${footer[1]}`);
+      pasted.push(`cross-links ${path.basename(file, '.html')}`);
       return reindent(read(file).trimEnd(), indentAt(s, offset));
     });
 
