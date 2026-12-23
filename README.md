@@ -20,7 +20,7 @@ Pet care game for kids, no ads
 
 Choose a kitten, give it a name and look after it: food, play, a bath, the litter box and bedtime. It grows from a kitten into a grown-up cat over a week, and time goes on while the app is closed, so it's hungry after school and rested in the morning. It never dies. A cat that has been forgotten for a while is just sad until someone looks after it again.
 
-Whiskerling is made for children, and for the grown-ups who hand them the iPad. It's free to download, and Whiskerling Pro is a one-time purchase, with no subscription, that adds every coat and accessory, four more things for the room, a garden with a pond, a kitchen to bake fish cookies in, Catch the fish, hide and seek, and a second cat once the first is grown up. There are no ads, no account, no chat and no tracking, and the cat lives on the iPad only. Purchases, links and settings sit behind a grown-ups' gate.
+Whiskerling is made for children, and for the grown-ups who hand them the iPad. It's free to download, and Whiskerling Pro is a one-time purchase, with no subscription, that adds every coat and accessory, four more things for the room, a garden with a pond, a kitchen to bake fish cookies in, Catch the fish, hide and seek, a second cat once the first is grown up, and pictures of your own for the album. There are no ads, no account, no chat and no tracking, and the cat lives on the iPad only. Purchases, links and settings sit behind a grown-ups' gate.
 
 ## For developers
 
@@ -37,7 +37,8 @@ Whiskerling is made for children, and for the grown-ups who hand them the iPad. 
 - **Care:** four needs (full, happy, energy, clean) that fall in real time, kibble, fish and treats, a sponge bath, the litter box and sleep in the basket.
 - **The cat:** strokes make it purr, a tap tells you what it needs, and it grows from kitten to young cat to grown-up cat over a week.
 - **Hearts:** earned by caring for the cat and never spent; they unlock accessories, and after the crown things for the room, like a plant, a cat tree and fairy lights.
-- **Pro (one purchase):** seven more coats, five more accessories, the garden, Catch the fish, a mini-game at the garden pond, hide and seek, a kitchen to bake fish cookies in, and a second cat once the first is grown up.
+- **The album:** a picture of the room from each of the cat's big days, drawn by the game and kept in the app.
+- **Pro (one purchase):** seven more coats, five more accessories, the garden, Catch the fish, a mini-game at the garden pond, hide and seek, a kitchen to bake fish cookies in, a second cat once the first is grown up, and pictures of your own for the album.
 - **The room:** a cat clock with the real time and a window whose sky follows the time of day. Everything is drawn in code, and the sounds are synthesised in code too.
 - **English and Danish.**
 
